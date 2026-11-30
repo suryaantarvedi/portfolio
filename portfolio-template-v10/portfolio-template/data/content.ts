@@ -322,10 +322,10 @@ export const content = {
   // ──────────────────────────────────────────────────────────────────────────
   contact: {
     heading: { before: "INITIATE", accent: "PING" },
-    // intro: "Write a short invitation here: what people can contact you about.", // ✏️
+    intro: "Have a project in mind or an opportunity to discuss? Send me a message.",
     status: "Looking for opportunities in field of AI ENGINNER.", // ✏️ text inside the orange 'STATUS: OPEN' box
-    // Contact form is sent through Formspree (free): https://formspree.io
-    // Create a form there, copy its ID (looks like  xyzabcde) and paste it below.
+    // Optional: create a form at https://formspree.io and add its ID for direct submission.
+    // If left empty, the form opens a prefilled email draft using the address above.
     formspreeId: "", // ✏️
   },
 

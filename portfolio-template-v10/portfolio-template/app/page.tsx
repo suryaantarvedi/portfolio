@@ -110,7 +110,7 @@ export default function Home() {
 
   // Theme & Form State
   const [isLightMode, setIsLightMode] = useState(false)
-  const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error" | "draft">("idle")
 
   // Terminal refs
   const terminalContainerRef = useRef<HTMLDivElement>(null)
@@ -298,11 +298,30 @@ export default function Home() {
   // Background Formspree interceptor
   const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setFormStatus("submitting")
     const form = e.currentTarget
     const data = new FormData(form)
+    const formspreeId = c.contact.formspreeId.trim()
+
+    if (!formspreeId) {
+      if (!c.email) {
+        setFormStatus("error")
+        return
+      }
+
+      const name = String(data.get("name") ?? "")
+      const email = String(data.get("email") ?? "")
+      const message = String(data.get("message") ?? "")
+      const subject = `Portfolio contact from ${name}`
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`
+      window.location.href = `mailto:${c.email}?${new URLSearchParams({ subject, body }).toString()}`
+      setFormStatus("draft")
+      setTimeout(() => setFormStatus("idle"), 6000)
+      return
+    }
+
+    setFormStatus("submitting")
     try {
-      const response = await fetch(`https://formspree.io/f/${c.contact.formspreeId}`, {
+      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
@@ -316,6 +335,7 @@ export default function Home() {
         setTimeout(() => setFormStatus("idle"), 4000)
       }
     } catch (error) {
+      console.error("Contact form submission failed:", error)
       setFormStatus("error")
       setTimeout(() => setFormStatus("idle"), 4000)
     }
@@ -642,7 +662,7 @@ export default function Home() {
                   disabled={formStatus === "submitting" || formStatus === "success"}
                   className={formStatus === "idle" ? "glitch-hover" : ""}
                   style={{
-                    background: formStatus === "success" ? "#10b981" : formStatus === "error" ? "#ef4444" : "var(--accent-retro)",
+                    background: formStatus === "success" ? "#10b981" : formStatus === "error" ? "#ef4444" : formStatus === "draft" ? "#d97706" : "var(--accent-retro)",
                     color: formStatus === "idle" ? "var(--bg-color)" : "#fff",
                     border: "none",
                     padding: "12px",
@@ -658,7 +678,18 @@ export default function Home() {
                   {formStatus === "submitting" && "[ TRANSMITTING... ]"}
                   {formStatus === "success" && "[ PAYLOAD DELIVERED ]"}
                   {formStatus === "error" && "[ TRANSMISSION FAILED ]"}
+                  {formStatus === "draft" && "[ EMAIL DRAFT READY ]"}
                 </button>
+                {formStatus === "draft" && (
+                  <p role="status" style={{ color: "var(--text-secondary)", fontSize: "0.75rem", margin: 0 }}>
+                    Your email app should open with a prefilled draft. Review and send it there.
+                  </p>
+                )}
+                {formStatus === "error" && (
+                  <p role="alert" style={{ color: "#ef4444", fontSize: "0.75rem", margin: 0 }}>
+                    The message could not be sent. Check the Formspree form ID and try again.
+                  </p>
+                )}
               </form>
             </div>
           </div>
