@@ -36,18 +36,18 @@ export const content = {
     description: "Portfolio of Surya Antarvedipalem, a GenAI engineer building RAG systems, data pipelines and ML projects with Python, SQL and Azure.", // ✏️ Google description
     keywords: ["Surya Antarvedipalem", "GenAI Engineer", "RAG", "LangChain", "Python", "SQL", "Azure"], // ✏️
     authorName: "Surya Antarvedipalem", // ✏️
-    siteUrl: "https://your-domain.com/", // ✏️ your final website address (used for link previews)
-    siteName: "SYSTEM.REF | Your Name", // ✏️ name in link previews
+    siteUrl: "https://portfolio-pv69.vercel.app/", // ✏️ your final website address (used for link previews)
+    siteName: "Surya Antarvedipalem", // ✏️ name in link previews
     shareTitle: "Surya Antarvedipalem // GenAI Engineer", // ✏️ title in link previews (WhatsApp, LinkedIn…)
     shareDescription: "Portfolio of Surya Antarvedipalem: GenAI, data and ML projects.", // ✏️
-    shareImage: "/images/hero-portrait.jpg", // ✏️ image used in link previews
+    shareImage: "/surya_photo.jpeg", // ✏️ image used in link previews
     locale: "en_IN", // ✏️ e.g. en_IN, en_US
   },
 
   // ──────────────────────────────────────────────────────────────────────────
   // 2. YOU  (header + hero section at the top)
   // ──────────────────────────────────────────────────────────────────────────
-  brandLabel: "SYSTEM.REF", // ✏️ small logo text in the top-left corner
+  brandLabel: "SURYA", // ✏️ small logo text in the top-left corner
 
   name: "Surya", // ✏️ full name (used in the terminal 'whoami' and resume download name)
   nameHandle: "SURYA_ANTARVEDIPALEM //", // ✏️ small line above the big heading (UPPERCASE_WITH_UNDERSCORES looks best)
@@ -93,7 +93,7 @@ export const content = {
       { key: "company", value: "BlackBuck Engineers" }, // ✏️
       { key: "duration", value: "6 Months" }, // ✏️
       { key: "built", value: "Multimodal RAG System" }, // ✏️
-      { key: "skills", value: ["Python", "Langchain", "OpenAI LLM", "Groq API"] }, // ✏️
+      { key: "skills", value: ["Python", "Langchain", "FastAPI", "Agentic RAG"] }, // ✏️
       { key: "status", value: "Open to work", highlight: true }, // ✏️
     ] as { key: string; value: string | string[]; highlight?: boolean }[],
   },
