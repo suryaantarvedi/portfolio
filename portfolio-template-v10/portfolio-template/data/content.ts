@@ -123,10 +123,9 @@ export const content = {
     // { value: "00", label: "YOUR STAT THREE" }, // ✏️
   ],
 
-  // Page-view counter. Leave host as "" to turn it off (the box then shows ---).
-  // If you use it, set host to your domain (no https://), e.g. "your-domain.com"
+  // Keep this identifier stable so visits share one counter across deployments.
   pageViewCounter: {
-    host: "", // ✏️
+    host: "suryaantarvedi-portfolio",
   },
 
   // ──────────────────────────────────────────────────────────────────────────

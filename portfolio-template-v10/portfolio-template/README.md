@@ -52,8 +52,8 @@ If you rename an image, update its path in `data/content.ts` (e.g. `"/images/my-
 2. Copy the form ID (the part after `/f/`) into `contact.formspreeId`.
 Until you do, the form will show "TRANSMISSION FAILED" when submitted.
 
-### Page-view counter (optional)
-Set `pageViewCounter.host` to your domain (e.g. `"yourname.dev"`). Leave `""` to show `---`.
+### Page-view counter
+The homepage shows a shared visit count using the stable identifier in `pageViewCounter.host`. Keep it unchanged across deployments to preserve the same total; changing it starts a new counter.
 
 ## 3. Publish it
 
